@@ -13,6 +13,17 @@ salute|2|🩺|Salute
 amici|2|💬|Tra amici
 ospiti|2|🎉|Ospiti e feste
 amore|2|❤️|Amore
+paesi|1|🌍|Paesi e lingue
+tavola|1|🍲|A tavola
+negozio|2|👗|Nel negozio
+viaggi_b1|3|🧭|Esperienze di viaggio
+soldi|3|💳|Soldi e acquisti
+consigli|3|🩹|Consigli
+scuse|3|🕊️|Scuse e chiarimenti
+opinioni|3|💡|Opinioni
+telefono|4|☎️|Al telefono
+sentimenti|4|💛|Sentimenti
+servizi|4|🧰|Servizi e riparazioni
 `;
 // frasi in più, non presenti nelle lezioni:  categoria|frase|italiano
 const FRASI_PIU = `
@@ -33,6 +44,21 @@ ristorante|یک میز برای دو نفر، لطفاً.~yek miz barâye do naf
 strada|دستشویی کجاست؟~dastshuyi kojâst?|Dov'è il bagno?
 strada|تاکسی می‌خواهم.~tâksi mikhâham|Vorrei un taxi.
 ora|فردا ساعت چند؟~fardâ sâ'at-e chand?|Domani a che ora?
+viaggi_b1|سفر به خیر!~safar be kheyr|Buon viaggio!
+viaggi_b1|جای شما خالی!~jâ-ye shomâ khâli|Peccato che non c'eravate!
+soldi|پول خرد ندارم.~pul-e khord nadâram|Non ho spiccioli.
+soldi|خیلی گران شد!~kheyli gerân shod|È venuto a costare molto!
+consigli|عجله نکن!~ajale nakon|Non avere fretta!
+consigli|نگران نباش.~negarân nabâsh|Non preoccuparti.
+scuse|ببخشید که دیر کردم.~bebakhshid ke dir kardam|Scusa se ho fatto tardi.
+opinioni|نظر شما چیست؟~nazar-e shomâ chist?|Che ne pensa?
+opinioni|راست می‌گویی.~râst miguyi|Hai ragione, dici il vero.
+telefono|صدایتان را نمی‌شنوم.~sedâyetân râ nemishenavam|Non La sento.
+telefono|بعداً تماس می‌گیرم.~ba'dan tamâs migiram|Richiamo più tardi.
+sentimenti|به تو افتخار می‌کنم.~be to eftekhâr mikonam|Sono orgoglioso di te.
+sentimenti|جایت خالی بود.~jâyat khâli bud|Mancavi solo tu.
+servizi|این خراب شده است.~in kharâb shode ast|Questo si è rotto.
+servizi|چقدر طول می‌کشد؟~cheghadr tul mikeshad?|Quanto tempo ci vuole?
 `;
 
 // verbi: livello|infinito|radice del presente|io, al presente|italiano
@@ -63,6 +89,28 @@ const VERBI = `
 2|پختن~pokhtan|پز~paz|می‌پزم~mipazam|cucinare
 2|شناختن~shenâkhtan|شناس~shenâs|می‌شناسم~mishenâsam|conoscere
 2|آوردن~âvardan|آور~âvar|می‌آورم~miyâvaram|portare
+2|رسیدن~residan|رس~res|می‌رسم~miresam|arrivare
+2|ماندن~mândan|مان~mân|می‌مانم~mimânam|restare
+2|فرستادن~ferestâdan|فرست~ferest|می‌فرستم~miferestam|mandare
+2|پرسیدن~porsidan|پرس~pors|می‌پرسم~miporsam|chiedere
+2|بردن~bordan|بر~bar|می‌برم~mibaram|portare via
+2|شستن~shostan|شو~shu|می‌شویم~mishuyam|lavare
+2|شکستن~shekastan|شکن~shekan|می‌شکنم~mishekanam|rompere
+2|خندیدن~khandidan|خند~khand|می‌خندم~mikhandam|ridere
+2|بستن~bastan|بند~band|می‌بندم~mibandam|chiudere
+3|ساختن~sâkhtan|ساز~sâz|می‌سازم~misâzam|costruire
+3|افتادن~oftâdan|افت~oft|می‌افتم~miyoftam|cadere
+3|انداختن~andâkhtan|انداز~andâz|می‌اندازم~miyandâzam|gettare
+3|ترسیدن~tarsidan|ترس~tars|می‌ترسم~mitarsam|avere paura
+3|کشیدن~keshidan|کش~kesh|می‌کشم~mikesham|tirare, disegnare
+3|دویدن~davidan|دو~dav|می‌دوم~midavam|correre
+3|بخشیدن~bakhshidan|بخش~bakhsh|می‌بخشم~mibakhsham|perdonare
+4|ایستادن~istâdan|ایست~ist|می‌ایستم~miistam|stare in piedi, fermarsi
+4|گذشتن~gozashtan|گذر~gozar|می‌گذرم~migozaram|passare
+4|سوختن~sukhtan|سوز~suz|می‌سوزم~misuzam|bruciare
+4|مردن~mordan|میر~mir|می‌میرم~mimiram|morire
+4|باختن~bâkhtan|باز~bâz|می‌بازم~mibâzam|perdere (una partita)
+4|گشتن~gashtan|گرد~gard|می‌گردم~migardam|girare, cercare
 `;
 
 // errori tipici di chi parla italiano:  giusta|sbagliata|perché
@@ -83,6 +131,18 @@ const ERRORI = `
 دیروز خسته بودم.~diruz khaste budam|دیروز خسته هستم.~diruz khaste hastam|Con «ieri» serve il passato: budam.
 بزرگ‌ترین شهر~bozorgtarin shahr|شهر بزرگ‌ترین~shahr bozorgtarin|Il superlativo -tarin va prima del nome.
 من چای می‌خورم.~man chây mikhoram|من چای هستم.~man chây hastam|Hai detto «io sono un tè»! Bere è mikhoram.
+سه سال است که اینجا زندگی می‌کنم.~se sâl ast ke injâ zendegi mikonam|سه سال است که اینجا زندگی کردم.~se sâl ast ke injâ zendegi kardam|Vivi ancora qui: presente, come in italiano.
+دارم غذا می‌خورم.~dâram ghazâ mikhoram|دارم غذا خوردن.~dâram ghazâ khordan|Nel progressivo si coniugano tutti e due i verbi.
+نه پول دارم نه وقت.~na pul dâram na vaght|نه پول ندارم نه وقت.~na pul nadâram na vaght|Con «né… né» il verbo persiano è affermativo.
+از دیدن شما خوشحالم.~az didan-e shomâ khoshhâlam|از می‌بینم شما خوشحالم.~az mibinam shomâ khoshhâlam|Dopo una preposizione serve l'infinito.
+دوستی که با او آمدم~dusti ke bâ u âmadam|دوستی با که آمدم~dusti bâ ke âmadam|La preposizione va dopo «ke», con u: ke bâ u.
+اگر باران بیاید، نمی‌روم.~agar bârân biyâyad, nemiravam|اگر باران خواهد آمد، نمی‌روم.~agar bârân khâhad âmad, nemiravam|Dopo agar niente futuro: congiuntivo.
+اگر پول داشتم، می‌خریدم.~agar pul dâshtam, mikharidam|اگر پول داشته باشم، می‌خریدم.~agar pul dâshte bâsham, mikharidam|Ipotesi irreale: imperfetto in tutte e due le parti.
+سارا گفت که خسته است.~sârâ goft ke khaste ast|سارا گفت که خسته بودم.~sârâ goft ke khaste budam|Nel discorso riferito il tempo resta, cambia la persona.
+با اینکه خسته بودم، رفتم.~bâ inke khaste budam, raftam|با اینکه خسته باشم، رفتم.~bâ inke khaste bâsham, raftam|Dopo «anche se» il persiano usa il verbo normale.
+یکی از دوستانم آمد.~yeki az dustânam âmad|یکی از دوستم آمد.~yeki az dustam âmad|«Uno dei»: yeki az + plurale.
+هیچ‌کس نیامد.~hichkas nayâmad|هیچ‌کس آمد.~hichkas âmad|Con «nessuno» il verbo è sempre negativo.
+در باز شد.~dar bâz shod|در را باز شد.~dar râ bâz shod|Con shodan la porta è il soggetto: niente râ.
 `;
 
 // coppie di suoni:  parola|parola|suono
@@ -142,6 +202,58 @@ const DIALOGHI = `
 غذا چطور است؟~ghazâ chetor ast?|Di' che è buonissimo.|خیلی خوشمزه است!~kheyli khoshmaze ast|خوشمزه/عالی/khoshmaze/ali
 ایران را دوست دارید؟~irân râ dust dârid?|Di' che ti piace molto l'Iran.|بله، ایران را خیلی دوست دارم.~bale, irân râ kheyli dust dâram|دوست/dust;دارم/daram
 باز هم بیایید!~bâz ham biyâyid|Ringrazia per la loro fatica (la formula di cortesia).|دست شما درد نکند!~dast-e shomâ dard nakonad|دست/ممنون/dast/mamnun
+#famiglia|1|👪|Parlare della famiglia
+خانواده تو بزرگ است؟~khânevâde-ye to bozorg ast?|Di' che hai un fratello e una sorella.|من یک برادر و یک خواهر دارم.~man yek barâdar va yek khâhar dâram|برادر/baradar;خواهر/khahar
+برادرت چند ساله است؟~barâdarat chand sâle ast?|Di' che ha vent'anni.|او بیست ساله است.~u bist sâle ast|بیست/bist
+شغلش چیست؟~shoghlash chist?|Di' che è studente.|او دانشجو است.~u dâneshju ast|دانشجو/daneshju
+پدر و مادرت کجا زندگی می‌کنند؟~pedar o mâdarat kojâ zendegi mikonand?|Di' che vivono in Italia.|در ایتالیا زندگی می‌کنند.~dar itâliyâ zendegi mikonand|ایتالیا/italiya/italia
+#citta|1|🗺️|Dove si trova?
+ببخشید، چیزی می‌خواهید؟~bebakhshid, chizi mikhâhid?|Chiedi dov'è il museo.|موزه کجاست؟~muze kojâst?|موزه/muze;کجا/کجاست/koja/kojast
+کنار پارک است. می‌دانید پارک کجاست؟~kenâr-e pârk ast. midânid pârk kojâst?|Di' di no, non lo sai.|نه، نمی‌دانم.~na, nemidânam|نمی‌دانم/نه/nemidanam/na
+نزدیک است. با اتوبوس می‌روید؟~nazdik ast. bâ otobus miravid?|Di' che vai a piedi o in macchina.|نه، با ماشین می‌روم.~na, bâ mâshin miravam|ماشین/پیاده/mashin/piyade
+موزه امروز باز است.~muze emruz bâz ast|Ringrazia.|خیلی ممنون!~kheyli mamnun|ممنون/مرسی/mamnun/mersi
+#vestiti|2|👕|Comprare una camicia
+سلام، چه کمکی می‌توانم بکنم؟~salâm, che komaki mitavânam bokonam?|Di' che vuoi una camicia blu.|یک پیراهن آبی می‌خواهم.~yek pirâhan-e âbi mikhâham|پیراهن/pirahan;آبی/abi
+این چطور است؟~in chetor ast?|Di' che è troppo stretta.|زیادی تنگ است.~ziyâdi tang ast|تنگ/tang
+این یکی بزرگ‌تر است.~in yeki bozorgtar ast|Chiedi quanto costa.|چقدر است؟~cheghadr ast?|چقدر/چند/cheghadr/cheqadr/chand
+پانصد هزار تومان.~pânsad hezâr tomân|Accetta: di' che la prendi.|باشه، همین را می‌خواهم.~bâshe, hamin râ mikhâham|می‌خواهم/باشه/می‌خرم/mikhaham/bashe/mikharam
+#invito|2|💌|Un invito
+جمعه تولد من است. می‌آیی؟~jom'e tavallod-e man ast. miyâyi?|Accetta e chiedi a che ora.|بله، حتماً! ساعت چند؟~bale, hatman! sâ'at-e chand?|ساعت/saat/sa'at;چند/chand
+ساعت هشت شب.~sâ'at-e hasht-e shab|Chiedi dov'è la festa.|مهمانی کجاست؟~mehmâni kojâst?|کجا/کجاست/koja/kojast
+در خانه مادرم.~dar khâne-ye mâdaram|Di' che porti un dolce.|من شیرینی می‌آورم.~man shirini miyâvaram|شیرینی/کیک/shirini/keyk
+عالی! منتظرم.~âli! montazeram|Saluta: ci vediamo venerdì.|جمعه می‌بینمت!~jom'e mibinamat|جمعه/jome/jom'e
+#esperienze|3|🧭|Sei mai stato in Iran?
+تا حالا به ایران رفته‌ای؟~tâ hâlâ be irân rafte-i?|Di' che ci sei andato una volta.|بله، یک بار رفته‌ام.~bale, yek bâr rafte-am|رفته‌ام/رفته/رفتم/rafteam/raftam/rafte
+کجاها را دیده‌ای؟~kojâhâ râ dide-i?|Di' che hai visto Isfahan e Shiraz.|اصفهان و شیراز را دیده‌ام.~esfahân va shirâz râ dide-am|اصفهان/esfahan;شیراز/shiraz
+سفر چطور بود؟~safar chetor bud?|Di' che è stata l'esperienza più bella della tua vita.|بهترین تجربه زندگی‌ام بود.~behtarin tajrobe-ye zendegi-am bud|تجربه/سفر/tajrobe/safar;بهترین/behtarin
+دوباره می‌روی؟~dobâre miravi?|Di' che se hai tempo ci vai d'estate.|اگر وقت داشته باشم، تابستان می‌روم.~agar vaght dâshte bâsham, tâbestân miravam|اگر/اگه/agar/age;تابستان/tabestan
+#colloquio|3|👔|Un colloquio di lavoro
+بفرمایید، خودتان را معرفی کنید.~befarmâyid, khodetân râ mo'arrefi konid|Di' il tuo nome e che lavoro fai.|من مارکو هستم و مهندس هستم.~man mârko hastam va mohandes hastam|هستم/hastam/اسم/esm
+چند سال است که کار می‌کنید؟~chand sâl ast ke kâr mikonid?|Di' che lavori da cinque anni.|پنج سال است که کار می‌کنم.~panj sâl ast ke kâr mikonam|سال/sal
+چرا می‌خواهید اینجا کار کنید؟~cherâ mikhâhid injâ kâr konid?|Di' che vuoi imparare cose nuove.|برای اینکه می‌خواهم چیزهای جدید یاد بگیرم.~barâye inke mikhâham chizhâ-ye jadid yâd begiram|یاد/yad
+کِی می‌توانید شروع کنید؟~key mitavânid shoru' konid?|Di' il mese prossimo.|ماه آینده.~mâh-e âyande|ماه/mah
+با شما تماس می‌گیریم.~bâ shomâ tamâs migirim|Ringrazia e saluta.|خیلی ممنون، روز خوبی داشته باشید.~kheyli mamnun, ruz-e khubi dâshte bâshid|ممنون/متشکرم/mamnun/moteshakkeram
+#opinione|3|💡|Di che parere sei?
+به نظر تو زندگی در شهر بهتر است؟~be nazar-e to zendegi dar shahr behtar ast?|Di' la tua opinione con «secondo me».|به نظر من زندگی در روستا بهتر است.~be nazar-e man zendegi dar rustâ behtar ast|نظر/نظرم/nazar/nazaram
+چرا؟~cherâ?|Di' che l'aria è più pulita.|چون هوا تمیزتر است.~chon havâ tamiztar ast|هوا/hava
+ولی در روستا کار نیست!~vali dar rustâ kâr nist|Di' che hai ragione, ma che c'è internet.|حق با توست، ولی اینترنت هست.~hagh bâ tost, vali internet hast|اینترنت/internet
+پس موافقیم!~pas movâfeghim|Di' che dipende.|بستگی دارد!~bastegi dârad|بستگی/bastegi
+#telefono|4|☎️|Una telefonata in ufficio
+الو، شرکت پارس، بفرمایید.~alo, sherkat-e pârs, befarmâyid|Chiedi di parlare con la signora Rezai.|سلام، می‌توانم با خانم رضایی صحبت کنم؟~salâm, mitavânam bâ khânom-e rezâyi sohbat konam?|رضایی/rezayi/rezai
+ایشان در جلسه هستند.~ishân dar jalase hastand|Chiedi se può dirti quando finisce la riunione.|می‌توانید بگویید جلسه کِی تمام می‌شود؟~mitavânid beguyid jalase key tamâm mishavad?|کِی/کی/key/ساعت/saat;جلسه/jalase
+نمی‌دانم. پیغامی دارید؟~nemidânam. peyghâmi dârid?|Di' di dirle che hai telefonato.|لطفاً بگویید که من زنگ زدم.~lotfan beguyid ke man zang zadam|زنگ/تماس/zang/tamas
+شماره‌تان را دارند؟~shomâretân râ dârand?|Di' che gliel'avevi dato ieri.|بله، دیروز داده بودم.~bale, diruz dâde budam|دیروز/diruz;داده/دادم/dade/dadam
+حتماً می‌گویم.~hatman miguyam|Ringrazia e saluta.|خیلی ممنون، خداحافظ.~kheyli mamnun, khodâhâfez|ممنون/مرسی/mamnun/mersi
+#se_fossi|4|🌈|Se vincessi alla lotteria
+اگر برنده می‌شدی، چه کار می‌کردی؟~agar barande mishodi, che kâr mikardi?|Di' che compreresti una casa vicino al mare.|یک خانه کنار دریا می‌خریدم.~yek khâne kenâr-e daryâ mikharidam|خانه/khane;می‌خریدم/mikharidam
+کار را رها می‌کردی؟~kâr râ rahâ mikardi?|Di' di no, continueresti a lavorare.|نه، به کارم ادامه می‌دادم.~na, be kâram edâme midâdam|کار/کارم/kar/karam
+به من هم چیزی می‌دادی؟~be man ham chizi midâdi?|Di' che lo porteresti in viaggio.|تو را به سفر می‌بردم!~to râ be safar mibordam|سفر/safar
+چه دوست خوبی!~che dust-e khubi|Di': magari vincessi!|کاش برنده می‌شدم!~kâsh barande mishodam|کاش/kash/کاشکی
+#officina|4|🧰|La macchina rotta
+سلام، ماشینتان چه شده؟~salâm, mâshinetân che shode?|Di' che si è guastata mentre andavi al lavoro.|وقتی به سر کار می‌رفتم، خراب شد.~vaghti be sar-e kâr miraftam, kharâb shod|خراب/kharab
+باید آن را بررسی کنیم.~bâyad ân râ barrasi konim|Chiedi quanto tempo ci vuole.|چقدر طول می‌کشد؟~cheghadr tul mikeshad?|چقدر/cheghadr/cheqadr/کی/key
+تا پس‌فردا.~tâ pasfardâ|Di' che devi andare in viaggio domani.|باید فردا به سفر بروم!~bâyad fardâ be safar beravam|فردا/farda;سفر/safar
+سعی می‌کنم زودتر آماده شود.~sa'y mikonam zudtar âmâde shavad|Ringrazia e di' che aspetti la telefonata.|ممنون، منتظر تماس شما هستم.~mamnun, montazer-e tamâs-e shomâ hastam|ممنون/مرسی/mamnun/mersi;منتظر/montazer
 `;
 
 // storie: scegli la risposta.  #id|livello|icona|titolo, poi  battuta|italiano|giusta|sbagliata|sbagliata
@@ -166,6 +278,36 @@ const STORIE = `
 چرا زحمت کشیدید! قابلی نداشت…~cherâ zahmat keshidid! ghâbeli nadâsht|Non doveva disturbarsi!|یک هدیه کوچک است.~yek hediye-ye kuchak ast|بله، خیلی گران بود.~bale, kheyli gerân bud|من هدیه هستم.~man hediye hastam
 کمی دیگر برنج می‌خورید؟~kami digar berenj mikhorid?|Prende ancora un po' di riso?|ممنون، سیر شدم. خیلی خوشمزه بود!~mamnun, sir shodam. kheyli khoshmaze bud|نه، خوشمزه نبود.~na, khoshmaze nabud|برنج آبی است.~berenj âbi ast
 باز هم پیش ما بیایید!~bâz ham pish-e mâ biyâyid|Torni ancora da noi!|حتماً! دست شما درد نکند.~hatman! dast-e shomâ dard nakonad|دیروز نمی‌آیم.~diruz nemiyâyam|سرم درد می‌کند.~saram dard mikonad
+#casa_nuova|1|🏠|La casa nuova
+این خانه من است. چطور است؟~in khâne-ye man ast. chetor ast?|Questa è casa mia. Com'è?|خیلی زیباست!~kheyli zibâst|من گربه هستم.~man gorbe hastam|ساعت ده است.~sâ'at dah ast
+اتاق من اینجاست.~otâgh-e man injâst|La mia stanza è qui.|پنجره بزرگ است!~panjare bozorg ast|پنجره گرسنه است.~panjare gorosne ast|نه، نمی‌خورم.~na, nemikhoram
+چای می‌خوری؟~chây mikhori?|Bevi un tè?|بله، ممنون.~bale, mamnun|بله، زیر میز.~bale, zir-e miz|نه، من چای نیستم.~na, man chây nistam
+دوباره بیا!~dobâre biyâ|Torna ancora!|حتماً! خداحافظ.~hatman! khodâhâfez|من آمدم دیروز نیستم.~man âmadam diruz nistam|سلام، صبح بخیر!~salâm, sobh bekheyr
+#treno|2|🚆|In treno
+ببخشید، اینجا خالی است؟~bebakhshid, injâ khâli ast?|Scusi, è libero qui?|بله، بفرمایید بنشینید.~bale, befarmâyid beneshinid|بله، من خالی هستم.~bale, man khâli hastam|دیروز نشستم.~diruz neshastam
+به کجا سفر می‌کنید؟~be kojâ safar mikonid?|Dove è diretto?|به شیراز می‌روم.~be shirâz miravam|از تهران آمدند.~az tehrân âmadand|با قطار هستم.~bâ ghatâr hastam
+شیراز را دوست دارید؟~shirâz râ dust dârid?|Le piace Shiraz?|هنوز آن را ندیدم، ولی می‌خواهم ببینم.~hanuz ân râ nadidam, vali mikhâham bebinam|شیراز مرا می‌خورد.~shirâz marâ mikhorad|بله، خیلی ارزان بودم.~bale, kheyli arzân budam
+این میوه را بخورید.~in mive râ bokhorid|Prenda questa frutta.|دست شما درد نکند!~dast-e shomâ dard nakonad|نخورید!~nakhorid|قرمز است چون دیر است.~ghermez ast chon dir ast
+#vicino|3|📦|Il nuovo vicino
+سلام! شما همسایه جدید هستید؟~salâm! shomâ hamsâye-ye jadid hastid?|Salve! Lei è il nuovo vicino?|بله، تازه اسباب‌کشی کرده‌ایم.~bale, tâze asbâbkeshi karde-im|بله، فردا رفته‌ام.~bale, fardâ rafte-am|نه، همسایه می‌خورم.~na, hamsâye mikhoram
+چند وقت است که در ایران هستید؟~chand vaght ast ke dar irân hastid?|Da quanto tempo è in Iran?|دو سال است که اینجا زندگی می‌کنم.~do sâl ast ke injâ zendegi mikonam|به مدت فردا.~be moddat-e fardâ|ساعت دو بودم.~sâ'at-e do budam
+اگر کمک بخواهید، به من بگویید.~agar komak bekhâhid, be man beguyid|Se vuole aiuto, me lo dica.|لطف دارید! خیلی ممنون.~lotf dârid! kheyli mamnun|کمک را نمی‌شناسم.~komak râ nemishenâsam|بله، کمک بد بود.~bale, komak bad bud
+داشتم چای دم می‌کردم. می‌آیید؟~dâshtam chây dam mikardam. miyâyid?|Stavo preparando il tè. Viene?|با کمال میل!~bâ kamâl-e meyl|چای نمی‌آید.~chây nemiyâyad|من دم نمی‌شوم.~man dam nemishavam
+#litigio|3|🕊️|Fare pace
+چرا دیروز زنگ نزدی؟~cherâ diruz zang nazadi?|Perché ieri non hai telefonato?|معذرت می‌خواهم، یادم رفت.~ma'zerat mikhâham, yâdam raft|چون فردا زنگ زدم.~chon fardâ zang zadam|زنگ خوشمزه بود.~zang khoshmaze bud
+خیلی منتظر بودم!~kheyli montazer budam|Ho aspettato tanto!|حق با توست، اشتباه کردم.~hagh bâ tost, eshtebâh kardam|خوش به حال من!~khosh be hâl-e man|تو خیلی منتظر است.~to kheyli montazer ast
+باشه، ولی دیگر این کار را نکن.~bâshe, vali digar in kâr râ nakon|Va bene, ma non farlo più.|قول می‌دهم!~ghowl midaham|هنوز می‌کنم!~hanuz mikonam|قول دیروز است.~ghowl diruz ast
+بیا برویم بستنی بخوریم.~biyâ beravim bastani bokhorim|Dai, andiamo a mangiare un gelato.|چه فکر خوبی!~che fekr-e khubi|بستنی رفته بود.~bastani rafte bud|نه، ما بستنی هستیم.~na, mâ bastani hastim
+#ladro|4|🚨|Alla polizia
+چه اتفاقی افتاد؟~che ettefâghi oftâd?|Cosa è successo?|وقتی رسیدم، در باز بود و کیفم را دزدیده بودند.~vaghti residam, dar bâz bud va kifam râ dozdide budand|اتفاق خوبی هستم.~ettefâgh-e khubi hastam|اگر دزد باشم، می‌آیم.~agar dozd bâsham, miyâyam
+در را قفل کرده بودید؟~dar râ ghofl karde budid?|Aveva chiuso a chiave?|متاسفانه فراموش کرده بودم.~mote'assefâne farâmush karde budam|قفل را خورده بودم.~ghofl râ khorde budam|فردا قفل کردم.~fardâ ghofl kardam
+کسی را دیدید؟~kasi râ didid?|Ha visto qualcuno?|همسایه گفت که یک مرد قدبلند دیده است.~hamsâye goft ke yek mard-e ghadboland dide ast|هیچ‌کس را دیدم.~hichkas râ didam|کسی خودم است.~kasi khodam ast
+اگر خبری شد، تماس می‌گیریم.~agar khabari shod, tamâs migirim|Se ci sono notizie, La contattiamo.|ممنون، امیدوارم زود پیدا شود.~mamnun, omidvâram zud peydâ shavad|کاش خبر بودم.~kâsh khabar budam|تماس را نمی‌خواهم بخورم.~tamâs râ nemikhâham bokhoram
+#yalda|4|🍉|La notte di Yaldâ
+خوش آمدی! تا حالا شب یلدا را دیده بودی؟~khosh âmadi! tâ hâlâ shab-e yaldâ râ dide budi?|Benvenuto! Avevi mai visto la notte di Yaldâ?|نه، اولین بار است.~na, avvalin bâr ast|بله، یلدا خواهرم است.~bale, yaldâ khâharam ast|شب مرا دیده بود.~shab marâ dide bud
+بیا انار بخور! پدربزرگ دارد قصه می‌گوید.~biyâ anâr bokhor! pedarbozorg dârad ghesse miguyad|Vieni, mangia il melograno! Il nonno sta raccontando una fiaba.|کاش همه‌اش را می‌فهمیدم!~kâsh hame-ash râ mifahmidam|انار قصه می‌گوید.~anâr ghesse miguyad|قصه را با نمک می‌خورم.~ghesse râ bâ namak mikhoram
+نگران نباش، برایت تکرار می‌کنم.~negarân nabâsh, barâyat tekrâr mikonam|Non preoccuparti, te la ripeto.|تو خیلی مهربانی!~to kheyli mehrabâni|من تکرار هستم.~man tekrâr hastam|نگران تمام شد بود.~negarân tamâm shod bud
+حالا فال حافظ می‌گیریم. یک آرزو بکن!~hâlâ fâl-e hâfez migirim. yek ârezu bokon|Ora prendiamo il responso di Hafez. Esprimi un desiderio!|آرزو می‌کنم سال آینده هم اینجا باشم.~ârezu mikonam sâl-e âyande ham injâ bâsham|آرزو را دیروز می‌خرم.~ârezu râ diruz mikharam|حافظ در یخچال است.~hâfez dar yakhchâl ast
 `;
 
 // frasi dolci del giorno
@@ -231,4 +373,32 @@ const TEST = `
 2|listen|خیلی خوشمزه بود!~kheyli khoshmaze bud|Di cosa parla?|di cibo;del tempo;di un vestito||
 2|write||Scrivi «domani»|=فردا/farda|far…|
 2|write||Scrivi «ti amo»|=دوستت دارم/dustet daram/dustat daram|dustet…|
+3|grammar||من تا حالا به ایران ___. (non sono mai stato)|نرفته‌ام;نمی‌روم;نروم;نرفت||
+3|grammar||وقتی بچه بودم، هر روز شنا ___.|می‌کردم;کنم;کرده باشم;بکنم||
+3|grammar||من ___ غذا می‌خورم. (sto mangiando)|دارم;داشتم;دارد;داشته‌ام||
+3|grammar||اگر هوا خوب ___، به پارک می‌رویم.|باشد;است باش;بودن;می‌شد بود||
+3|grammar||مردی ___ آمد، برادرم است. (che)|=که/ke|k_|
+3|vocab||تخفیف vuol dire…|sconto;ricevuta;fila;prezzo||
+3|vocab||Quale vuol dire «salute»?|سلامتی;مصاحبه;سرگرمی;زباله||
+3|vocab||Il contrario di خالی (vuoto) è…|پر;سبک;سنگین;بسته||
+3|reading|دو سال است که در این شرکت کار می‌کنم، ولی قرار است ماه آینده استعفا بدهم.~do sâl ast ke dar in sherkat kâr mikonam, vali gharâr ast mâh-e âyande este'fâ bedaham|Cosa farà il mese prossimo?|si dimette;comincia a lavorare;va in ferie||
+3|reading|داشتم از خانه بیرون می‌رفتم که باران گرفت.~dâshtam az khâne birun miraftam ke bârân gereft|Cosa faceva quando ha iniziato a piovere?|stava uscendo;dormiva;lavorava||
+3|listen|هنوز نرسیده‌اند.~hanuz nareside-and|Cosa dice?|non sono ancora arrivati;sono appena arrivati;arrivano domani||
+3|listen|به نظر من ایده خوبی است.~be nazar-e man ide-ye khubi ast|Cosa pensa?|che è una buona idea;che è troppo caro;che è tardi||
+3|write||Scrivi «sono andato» (passato prossimo: rafte-…)|=رفته‌ام/rafteam/rafte-am|raf…|
+3|write||Scrivi «problema»|=مشکل/moshkel|mosh…|
+4|grammar||وقتی رسیدیم، قطار ___. (era partito)|رفته بود;می‌رود;برود;رفته باشد||
+4|grammar||اگر وقت ___، با تو می‌آمدم.|داشتم;دارم;داشته باشم;بدارم||
+4|grammar||سارا گفت که فردا ___. (viene)|می‌آید;می‌آیم;آمد;بیا||
+4|grammar||این کتاب در شیراز نوشته ___. (fu scritto)|شد;کرد;زد;داد||
+4|grammar||___ اینکه باران می‌آمد، بیرون رفتیم. (anche se)|=با/ba|b_|
+4|vocab||صبور vuol dire…|paziente;pigro;testardo;avaro||
+4|vocab||Quale vuol dire «magari!»?|کاش;حیف;انگار;مگر||
+4|vocab||Il contrario di موفقیت (successo) è…|شکست;تلاش;انگیزه;آرامش||
+4|reading|با اینکه زود راه افتادیم، به خاطر ترافیک دیر رسیدیم.~bâ inke zud râh oftâdim, be khâter-e terâfik dir residim|Perché sono arrivati tardi?|per il traffico;sono partiti tardi;hanno bucato||
+4|reading|او آن‌قدر خسته بود که بدون شام خوابید.~u ânghadr khaste bud ke bedun-e shâm khâbid|Cosa ha fatto?|ha dormito senza cenare;ha cenato tardi;è uscito||
+4|listen|کاش زودتر گفته بودی!~kâsh zudtar gofte budi|Cosa dice?|magari l'avessi detto prima!;dimmelo subito!;non dirlo a nessuno!||
+4|listen|دیگر اینجا زندگی نمی‌کنم.~digar injâ zendegi nemikonam|Cosa dice?|non vive più qui;vive ancora qui;verrà a vivere qui||
+4|write||Scrivi «sogno» (royâ)|=رویا/roya/royâ|roy…|
+4|write||Scrivi «ero andato» (rafte …)|=رفته بودم/rafte budam|rafte b…|
 `;

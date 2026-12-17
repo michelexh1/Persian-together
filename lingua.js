@@ -3,6 +3,8 @@ const LEVELS = [
   { code: 'ABC', name: 'Alfabeto',    color: '#d97706' },
   { code: 'A1',  name: 'Primi passi', color: '#1f9d55' },
   { code: 'A2',  name: 'Le basi',     color: '#d42f2f' },
+  { code: 'B1',  name: 'Raccontare',  color: '#0e7f8f' },
+  { code: 'B1+', name: 'Più sicuri',  color: '#7a5af0' },
 ];
 
 // ================= pronuncia =================
@@ -91,7 +93,59 @@ const NOJOIN = 'اآدذرزژو', ZWJ = '‍';
 const letterForms = c => /[۰-۹]/.test(c) ? null : NOJOIN.includes(c) ? [['da sola', c], ['dopo un\'altra', ZWJ + c]] : [['da sola', c], ['inizio', c + ZWJ], ['in mezzo', ZWJ + c + ZWJ], ['fine', ZWJ + c]];
 const formsHtml = c => { const f = letterForms(c); return f ? `<div class="forms">${f.slice().reverse().map(([n, x]) => `<span><b class="fa" lang="fa" dir="rtl">${x}</b><small>${n}</small></span>`).join('')}</div>` : ''; };
 
+// ================= coniugatore =================
+// da ogni verbo di VERBI (extra.js) ricava tutti i tempi, con la pronuncia: serve alle tabelle, agli esercizi e alle risposte sbagliate
+const rows2 = s => s.trim().split('\n').map(l => l.trim()).filter(Boolean);
+const PERSONE = ['io', 'tu', 'lui / lei', 'noi', 'voi / Lei', 'loro'];
+const TEMPI = { pres: 'presente', past: 'passato semplice', perf: 'passato prossimo', impf: 'imperfetto', ppf: 'trapassato', cong: 'congiuntivo', congp: 'congiuntivo passato', prog: 'sto facendo', progp: 'stavo facendo', fut: 'futuro formale' };
+const DES = ['م~am', 'ی~i', 'د~ad', 'یم~im', 'ید~id', 'ند~and'].map(x => x.split('~')), DESP = DES.map((d, i) => i === 2 ? ['', ''] : d);
+const PERF = ['‌ام~-am', '‌ای~-i', ' است~ ast', '‌ایم~-im', '‌اید~-id', '‌اند~-and'].map(x => x.split('~'));
+// congiuntivi e negativi che non seguono la regola: infinito → [be-, na- (congiuntivo), na- (passato)]
+const SPEC = {
+  'آمدن': ['بیا~biyâ', 'نیا~nayâ', 'نیامد~nayâmad'], 'آوردن': ['بیاور~biyâvar', 'نیاور~nayâvar', 'نیاورد~nayâvard'], 'خوردن': ['بخور~bokhor'], 'رفتن': ['برو~berav'],
+  'انداختن': ['بینداز~biyandâz', 'نینداز~nayandâz', 'نینداخت~nayandâkht'], 'افتادن': ['بیفت~biyoft', 'نیفت~nayoft', 'نیفتاد~nayoftâd'], 'ایستادن': ['بایست~beist', 'نایست~naist', 'نایستاد~naistâd'],
+  'آموختن': ['بیاموز~biyâmuz', 'نیاموز~nayâmuz', 'نیاموخت~nayâmukht'],
+};
+const VERBS = {}, FORME = {};
+function conj(v, tense, p, neg) {
+  const V = typeof v === 'string' ? VERBS[v] : v, [dF, dT] = DES[p], sp = k => (SPEC[V.inf] || [])[k]?.split('~'), j = (a, b) => [a[0] + b[0], a[1] + b[1]], N = (a, b) => [a[0] + ' ' + b[0], a[1] + ' ' + b[1]];
+  const past = neg ? (sp(2) || ['ن' + V.pF, 'na' + V.pT]) : [V.pF, V.pT], part = [past[0] + 'ه', past[1] + 'e'], pres = V.sF, mi = neg ? ['نمی‌', 'nemi'] : ['می‌', 'mi'];
+  if (V.inf === 'داشتن' && (tense === 'pres' || tense === 'impf')) return tense === 'impf' ? conj(v, 'past', p, neg) : j(neg ? ['ندار', 'nadâr'] : ['دار', 'dâr'], [dF, dT]);
+  if (V.inf === 'داشتن' && tense === 'cong') return conj(v, 'congp', p, neg);
+  if (V.inf === 'بودن' && tense === 'pres') return [['هستم~hastam', 'هستی~hasti', 'است~ast', 'هستیم~hastim', 'هستید~hastid', 'هستند~hastand'], ['نیستم~nistam', 'نیستی~nisti', 'نیست~nist', 'نیستیم~nistim', 'نیستید~nistid', 'نیستند~nistand']][+!!neg][p].split('~');
+  if (V.inf === 'بودن' && tense === 'cong') return j(neg ? ['نباش', 'nabâsh'] : ['باش', 'bâsh'], [dF, dT]);
+  switch (tense) {
+    case 'pres': return j(mi, j([pres, V.sT], [dF, dT]));
+    case 'past': return j(past, DESP[p]);
+    case 'impf': return j(mi, j([V.pF, (/^[âaou]/.test(V.pT) ? 'y' : '') + V.pT], DESP[p]));
+    case 'perf': return j(part, PERF[p]);
+    case 'ppf': return N(part, conj('بودن', 'past', p));
+    case 'congp': return N(part, conj('بودن', 'cong', p));
+    case 'cong': { const y = V.sF.length > V.kF.length && /ی$/.test(V.sF) ? ['ی', 'y'] : ['', ''], b = neg ? sp(1) || ['ن' + V.kF, 'na' + V.kT] : sp(0) || ['ب' + V.kF, 'be' + V.kT]; return j(j(b, y), [dF, dT]); }
+    case 'prog': return N(conj('داشتن', 'pres', p), conj(v, 'pres', p));
+    case 'progp': return N(conj('داشتن', 'past', p), conj(v, 'impf', p));
+    case 'fut': return N([(neg ? 'نخواه' : 'خواه') + dF, (neg ? 'nakhâh' : 'khâh') + dT], [V.pF, V.pT]);
+  }
+}
+rows2(VERBI).map(l => l.split('|')).concat([['1', 'بودن~budan', 'باش~bâsh', 'می‌باشم~mibâsham', 'essere'], ['1', 'داشتن~dâshtan', 'دار~dâr', 'می‌دارم~midâram', 'avere']]).forEach(([lv, a, b, c, it]) => {
+  const [iF, iT] = a.split('~'), [kF, kT] = b.split('~'), [oF, oT] = c.split('~');
+  VERBS[iF] = { inf: iF, tr: iT, lv: +lv, it, pF: iF.slice(0, -1), pT: iT.slice(0, -2), kF, kT, sF: oF.replace(/^می‌/, '').slice(0, -1), sT: oT.replace(/^mi/, '').slice(0, -2) };
+});
+Object.values(VERBS).forEach(V => Object.keys(TEMPI).forEach(T => PERSONE.forEach((_, p) => [0, 1].forEach(neg => {
+  if (neg && /^prog/.test(T)) return;
+  const [f, tr] = conj(V, T, p, neg); if (!FORME[f]) FORME[f] = { V, T, p, neg };
+  if (!TR[f]) TR[f] = tr; if (!f.includes(' ') && !TRW[f]) TRW[f] = tr;
+}))));
+// due risposte sbagliate per una forma verbale: stessa voce con un'altra persona, e stessa persona in un altro tempo
+const ALTRO = { pres: 'past', past: 'pres', perf: 'impf', impf: 'cong', ppf: 'pres', cong: 'pres', congp: 'pres', prog: 'progp', progp: 'prog', fut: 'past' };
+function sbagliate(f) {
+  const x = FORME[f]; if (!x) return null; const { V, T, p, neg } = x;
+  const a = conj(V, T, [2, 0, 0, 0, 3, 3][p], neg)[0]; let b = conj(V, ALTRO[T], p, neg)[0]; if (b === f || b === a) b = conj(V, 'cong', p, neg)[0];
+  return [a, b];
+}
+
 // ================= lettura del corso =================
+const ctxRight0 = s => s.replace(/\[([^\];]*);[^\]]*\]/g, '$1');
 const WORDS = [], PHRASES = [], ITEM = {}, UNITS = [], GRAMMAR = [], READINGS = [], RECAP = {}, PHRASE_CATS = [];
 const LESSONS = LEVELS.map(() => []);
 const rows = s => s.trim().split('\n').map(l => l.trim()).filter(Boolean);
@@ -109,6 +163,12 @@ CORSO.forEach((src, lv) => {
   let u = null, L = null, cat = '', n = 0;
   const item = x => { const old = ITEM[x.key]; if (old) return old; (x.type === 'w' ? WORDS : PHRASES).push(x); return ITEM[x.key] = x; };
   const lesson = o => { L = { items: [], unit: u, lv, i: LESSONS[lv].length, ...o }; LESSONS[lv].push(L); return L; };
+  // prima di ogni mini-verifica: le parole e le regole delle tre unità precedenti tornano in un giro di frasi
+  const ritorno = () => {
+    const old = LESSONS[lv].filter(x => x.kind === 'm' && !x.back && !x.uso && x.unit !== u && u.n - x.unit.n <= 3).flatMap(x => x.ctx.map(c => ({ c, g: x.rule }))); if (old.length < 6) return;
+    const step = Math.max(1, old.length / 8), ctx = Array.from({ length: Math.min(8, old.length) }, (_, i) => old[Math.floor((i * step + u.n) % old.length)].c).filter((c, i, a) => a.indexOf(c) === i);
+    lesson({ kind: 'm', back: true, ctx, id: 'n:' + lv + ':' + u.n, rule: null, rtitle: 'Parole che ritornano' });
+  };
   rows(src).forEach(line => {
     const k = line[0], f = line.split('|');
     if (k === '-') {
@@ -131,6 +191,15 @@ CORSO.forEach((src, lv) => {
     else if (f[0] === '!') L.g.tip = { it: f[1] };
     else if (f[0] === 'T') L.g.tb.push([f[1], f[2], reg(f[3])]);
     else if (f[0] === 'Q') L.g.qs.push({ q: f[1], opts: f[2].split(';'), ans: null, why: { it: f[3] } });
+    else if (f[0] === 'K') { const rule = LESSONS[lv].filter(x => x.kind === 'g').slice(-1)[0]?.g, ctx = []; lesson({ kind: 'm', ctx, id: 'm:' + f[1], rule, rtitle: f[2] }); lesson({ kind: 'm', uso: true, ctx, id: 'u:' + f[1], rule, rtitle: f[2] + ' · usa le frasi' }); } // le parole già viste dentro la regola appena spiegata
+    else if (k === '+') { // frase con {parola=voce del dizionario} e [forma giusta;sbagliate] (le sbagliate, se mancano, le crea il coniugatore)
+      const [a, it] = line.slice(1).trim().split('|'), i = a.lastIndexOf('~'), tr = a.slice(i + 1).trim();
+      const en = a.slice(0, i).trim().replace(/\[([^\];]*)\]/g, (m, x) => { const w = sbagliate(x); if (!w) { console.warn('forma non trovata:', x, line); return x; } return '[' + [x, ...w].join(';') + ']'; });
+      const m = en.match(/\{([^{}]*)\}/), w = m ? m[1].split('=') : [], head = w[1] || ctxRight0(w[0] || '');
+      const c = { en, it, src: en, head, w: ITEM['w:' + head] }; if (!c.w) console.warn('parola non ancora insegnata:', head, '·', line);
+      reg(ctxRight0(en.replace(/\{([^{}]*)\}/g, (m, x) => x.split('=')[0])) + '~' + tr); L.ctx.push(c);
+    }
+    else if (f[0] === 'J') lesson({ kind: 'j', tense: f[1], id: 'j:' + lv + ':' + f[1] + (f[2] || ''), rule: LESSONS[lv].filter(x => x.kind === 'g').slice(-1)[0]?.g }); // palestra: il tempo appena spiegato con tutti i verbi
     else if (f[0] === 'M') { cat = ''; lesson({ kind: 'p', mix: f[1], asks: [], id: 'x:' + f[1] }); }
     else if (f[0] === 'A') L.asks.push({ q: reg(f[1]), it: f[2], keys: f[3].split(';').map(g => g.split('/')), model: reg(f[4]) });
     else if (f[0] === 'R') { const r = { id: f[1], lv, icon: f[2], title: f[3], sents: [], it: '', qs: [], ask: null }; READINGS.push(r); lesson({ kind: 'r', r, id: 'r:' + r.id }); }
@@ -140,7 +209,7 @@ CORSO.forEach((src, lv) => {
     else if (k === '>') { const [q, it, m] = line.slice(2).split('|'); L.r.ask = { q: reg(q), it, model: reg(m) }; }
     else if (f[0] === 'D') lesson({ kind: 'd', d: DIALOGS.find(x => x.id === f[1]), id: 'd:' + f[1] });
     else if (f[0] === 'S') lesson({ kind: 's', s: STORIES.find(x => x.id === f[1]), id: 's:' + f[1] });
-    else if (f[0] === 'V' || f[0] === 'Z') lesson({ kind: f[0].toLowerCase(), tid: f[1], id: f[0].toLowerCase() + ':' + f[1] });
+    else if (f[0] === 'V' || f[0] === 'Z') { if (f[0] === 'V' && lv > 0) ritorno(); lesson({ kind: f[0].toLowerCase(), tid: f[1], id: f[0].toLowerCase() + ':' + f[1] }); }
     else console.warn('riga del corso non capita:', line);
   });
 });

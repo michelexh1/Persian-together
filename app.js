@@ -297,6 +297,8 @@ const BADGES = [
   cnt('exam3', '📜', 'Collezionista di attestati', 'Supera 3 esami di livello', 'levels', () => Object.keys(P.exams || {}).length, 3),
   { id: 'lvA1', icon: '🔤', name: 'So leggere!', desc: "Completa l'alfabeto e sblocca l'A1", cat: 'levels', test: () => P.level >= lvIdx('A1') },
   { id: 'lvA2', icon: '🌿', name: 'Livello A2', desc: "Sblocca l'A2", cat: 'levels', test: () => P.level >= lvIdx('A2') },
+  { id: 'lvB1', icon: '🌳', name: 'Livello B1', desc: "Sblocca il B1", cat: 'levels', test: () => P.level >= lvIdx('B1') },
+  { id: 'lvB1p', icon: '🏔️', name: 'Livello B1+', desc: "Sblocca il B1+", cat: 'levels', test: () => P.level >= lvIdx('B1+') },
   cnt('xp1k', '✨', '1000 XP', 'Guadagna 1000 XP', 'levels', () => P.xp, 1000),
   cnt('xp5k', '🌟', '5000 XP', 'Guadagna 5000 XP', 'levels', () => P.xp, 5000),
   cnt('xp20k', '💫', '20000 XP', 'Guadagna 20000 XP', 'levels', () => P.xp, 20000),
@@ -615,7 +617,8 @@ const phrasePool = () => DUEL_PLAY ? PHRASES.filter(p => p.lv <= DUEL_PLAY.d.lvl
 const ctxSplit = s => s.split(/(\{[^{}]*\})/).filter(Boolean).map(x => x[0] === '{' ? { w: 1, s: x.slice(1, -1).split('=')[0] } : { s: x });
 const ctxRight = s => s.replace(/\[([^\];]*);[^\]]*\]/g, '$1');
 const ctxPlain = c => ctxSplit(c.en).map(x => ctxRight(x.s)).join('');
-const ctxHtml = (c, gap) => ctxSplit(c.en).map(x => { // gap: 'w' = manca la parola nuova, 'g' = manca la forma del verbo
+const ctxHtml = (c, gap) => FA(ctxHtml0(c, gap)) + (gap ? '' : small(trAll(ctxPlain(c))));
+const ctxHtml0 = (c, gap) => ctxSplit(c.en).map(x => { // gap: 'w' = manca la parola nuova, 'g' = manca la forma del verbo
   if (x.w && gap === 'w') return '<span class="blank">_____</span>';
   const h = x.s.split(/(\[[^\]]*\])/).map(y => y[0] === '[' ? (gap === 'g' ? '<span class="blank">_____</span>' : esc(ctxRight(y))) : esc(y)).join('');
   return x.w ? `<mark class="neww">${h}</mark>` : h; }).join('').replace(/(<span class="blank">_____<\/span>)([,.?!;:]+)/g, '<span style="white-space:nowrap">$1$2</span>');
@@ -624,14 +627,14 @@ const ctxOpts = c => (c.en.match(/\[([^\]]*)\]/) || ['', ''])[1].split(';').filt
 const ctxWord = c => { const w = ctxRight(ctxSplit(c.en).find(x => x.w).s); return /^[A-Z][a-z]/.test(w) && !/^[A-Z]/.test(c.w.en) ? w[0].toLowerCase() + w.slice(1) : w; };
 const ctxOnce = xs => { const seen = new Set(); return shuffle(xs).filter(c => !seen.has(c.src) && seen.add(c.src)); }; // una domanda per frase
 const sameMean = (a, b) => { const k = x => mean(x).toLowerCase().split(/\s*[,/();،]\s*/).filter(Boolean), m = k(b); return k(a).some(x => m.includes(x)); };
-const ctxGram = (c, g) => { const o = ctxOpts(c); return { sub: '📗 ' + t('Scegli la forma giusta'), prompt: ctxHtml(c, 'g') + `<div class="muted ctxtr" dir="auto">${MIX(gTx(c))}</div>`, ltr: true, opts: o, right: o[0], full: esc(ctxPlain(c)), sayFull: ctxPlain(c), g, few: true }; };
-const ctxFill = (c, ctx) => ({ sub: '✏️ ' + t('Quale parola manca?'), prompt: ctxHtml(c, 'w') + `<div class="muted ctxtr" dir="auto">${MIX(gTx(c))}</div>`, ltr: true, few: true, key: c.w.key, right: ctxWord(c), sayFull: ctxPlain(c), full: esc(ctxPlain(c)),
+const ctxGram = (c, g) => { const o = ctxOpts(c); return { sub: '📗 ' + t('Scegli la forma giusta'), prompt: ctxHtml(c, 'g') + `<div class="muted ctxtr" dir="auto">${MIX(gTx(c))}</div>`, ltr: true, opts: o, right: o[0], full: E(ctxPlain(c)), sayFull: ctxPlain(c), g, few: true }; };
+const ctxFill = (c, ctx) => ({ sub: '✏️ ' + t('Quale parola manca?'), prompt: ctxHtml(c, 'w') + `<div class="muted ctxtr" dir="auto">${MIX(gTx(c))}</div>`, ltr: true, few: true, key: c.w.key, right: ctxWord(c), sayFull: ctxPlain(c), full: E(ctxPlain(c)),
   opts: [ctxWord(c), ...shuffle(ctx.filter(x => x.src !== c.src && !sameMean(x.w, c.w) && ctxWord(x) !== ctxWord(c))).sort((a, b) => (isVerb(b.w) === isVerb(c.w)) - (isVerb(a.w) === isVerb(c.w))).map(ctxWord).filter((w, i, a) => a.indexOf(w) === i).slice(0, 3)] });
 const unitName = u => lang() === 'fa' ? u.fa : u.it;
 const lessonStars = (lv, i) => (P.lessons || {})[LESSONS[lv][i].id] || 0;
-const kindIcon = k => ({ p: '💬', g: '📗', r: '📖', d: '🗣️', s: '🎭', v: '🎯', z: '🔁', c: '✏️', m: '♻️' })[k] || '📘';
-const lessonTitle = l => l.kind === 'm' ? t('Parole che conosci, frasi nuove') : l.kind === 'v' ? t('Mini-verifica') : l.kind === 'z' ? t('Riepilogo delle unità {a}-{b}', { a: Math.max(1, l.unit.n - 2), b: l.unit.n }) : l.kind === 'g' ? gTitle(l.g) : l.kind === 'r' ? l.r.title : l.kind === 'd' ? (lang() === 'fa' ? l.d.fa : l.d.it) : l.kind === 's' ? t(l.s.title) : l.let ? l.items.map(x => x.en).join(' · ') : l.items.slice(0, 3).map(x => l.kind === 'w' ? x.en : mean(x)).join(' · ');
-const lessonLabel = l => ({ m: t('{n} frasi', { n: new Set(l.ctx?.map(c => c.src)).size }), g: t('Grammatica'), r: t('Lettura'), d: t('Dialogo'), s: t('Storia'), v: t('{n} domande', { n: 10 }), z: t('{n} domande', { n: 20 }) })[l.kind] || (l.kind === 'c' ? t('Esercizi con parole nuove') : l.mix ? t('Metti insieme') : l.kind === 'p' ? t('Frasi') : l.let ? (/[۰-۹]/.test(l.items[0].en) ? t('Cifre') : t('Lettere')) : t('Parole')) + ' · ' + l.items.length;
+const kindIcon = k => ({ p: '💬', g: '📗', r: '📖', d: '🗣️', s: '🎭', v: '🎯', z: '🔁', c: '✏️', m: '🧩', j: '🏋️' })[k] || '📘';
+const lessonTitle = l => l.kind === 'j' ? 'Palestra dei verbi: ' + TEMPI[l.tense] : l.kind === 'm' && l.rtitle ? l.rtitle : l.kind === 'm' ? t('Parole che conosci, frasi nuove') : l.kind === 'v' ? t('Mini-verifica') : l.kind === 'z' ? t('Riepilogo delle unità {a}-{b}', { a: Math.max(1, l.unit.n - 2), b: l.unit.n }) : l.kind === 'g' ? gTitle(l.g) : l.kind === 'r' ? l.r.title : l.kind === 'd' ? (lang() === 'fa' ? l.d.fa : l.d.it) : l.kind === 's' ? t(l.s.title) : l.let ? l.items.map(x => x.en).join(' · ') : l.items.slice(0, 3).map(x => l.kind === 'w' ? x.en : mean(x)).join(' · ');
+const lessonLabel = l => ({ j: 'Tabella ed esercizi', m: t('{n} frasi', { n: new Set(l.ctx?.map(c => c.src)).size }), g: t('Grammatica'), r: t('Lettura'), d: t('Dialogo'), s: t('Storia'), v: t('{n} domande', { n: 10 }), z: t('{n} domande', { n: 20 }) })[l.kind] || (l.kind === 'c' ? t('Esercizi con parole nuove') : l.mix ? t('Metti insieme') : l.kind === 'p' ? t('Frasi') : l.let ? (/[۰-۹]/.test(l.items[0].en) ? t('Cifre') : t('Lettere')) : t('Parole')) + ' · ' + l.items.length;
 const gTx = o => o ? o.it : ''; // \u200f: una spiegazione in farsi che comincia con una parola persiana resta da destra a sinistra
 const gTitle = g => lang() === 'fa' ? g.fa : g.it;
 const gForm = f => f;
@@ -730,12 +733,12 @@ function startLesson(lv, i) {
   clearTimers(); currentView = 'home'; PATH_LV = lv; topbar(); window.scrollTo(0, 0);
   const L = LESSONS[lv][i]; const items = L.items; const S = { ok: 0, n: 0, wrong: [] };
   const canHear = window.speechSynthesis && EN_VOICE, canSpeak = !!SR;
-  const steps = 'vz'.includes(L.kind) ? ['cintro', 'check'] : L.kind === 'm' ? ['gap', 'gform', 'order', 'trad'].filter(x => x !== 'gform' || L.ctx.some(c => ctxOpts(c).length)) : L.kind === 'c' ? ['meet', 'gform', 'gap', 'order', 'dictate', 'pron'].filter(x => (canHear || x !== 'dictate') && (canSpeak || x !== 'pron')) : L.asks && L.asks.length ? ['intro', 'quiz', 'listen', 'order', 'trad', 'mine'].filter(x => canHear || x !== 'listen') : L.kind === 'd' || L.kind === 's' ? ['ext'] : L.kind === 'r' ? 'read rquiz ask'.split(' ') : L.kind === 'g' ? ['theory', 'gquiz', 'gbuild'] : (L.kind === 'p' ? ['intro', 'quiz', 'listen', 'order', 'dictate', 'pron'] : L.let ? ['intro', 'forms', 'match', 'quiz', 'listen', 'spell'] : ['intro', 'match', 'quiz', 'listen', 'dictate', 'spell', 'pron'])
+  const steps = L.kind === 'j' ? ['jtab', 'jquiz', 'jwrite'] : 'vz'.includes(L.kind) ? ['cintro', 'check'] : L.kind === 'm' ? (L.back ? ['gap', 'gform', 'order', 'trad'] : L.uso ? ['order', 'trad', 'dictate', 'pron'] : ['meet', 'gform', 'gap']).filter(x => (canHear || x !== 'dictate') && (canSpeak || x !== 'pron')) : L.kind === 'c' ? ['meet', 'gform', 'gap', 'order', 'dictate', 'pron'].filter(x => (canHear || x !== 'dictate') && (canSpeak || x !== 'pron')) : L.asks && L.asks.length ? ['intro', 'quiz', 'listen', 'order', 'trad', 'mine'].filter(x => canHear || x !== 'listen') : L.kind === 'd' || L.kind === 's' ? ['ext'] : L.kind === 'r' ? 'read rquiz ask'.split(' ') : L.kind === 'g' ? ['theory', 'gquiz', 'gbuild'] : (L.kind === 'p' ? ['intro', 'quiz', 'listen', 'order', 'dictate', 'pron'] : L.let ? ['intro', 'forms', 'match', 'quiz', 'listen', 'spell'] : ['intro', 'match', 'quiz', 'listen', 'dictate', 'spell', 'pron'])
     .filter(x => x !== 'forms' || L.items.some(y => letterForms(y.en)))
     .filter(x => (canHear || (x !== 'listen' && x !== 'dictate')) && (canSpeak || x !== 'pron'));
   let st = -1;
   const title = () => `${kindIcon(L.kind)} ${LEVELS[lv].code} · ${t('Lezione {n}', { n: i + 1 })} · ${t('passo {a}/{b}', { a: st + 1, b: steps.length })}`;
-  const next = () => { st++; window.scrollTo(0, 0); if (st >= steps.length) return finish(); ({ intro, match, quiz, spell, order, listen, dictate, pron, theory, gquiz, gbuild, read, rquiz, ask, ext, trad, forms, mine, cintro, check, meet, gform, gap })[steps[st]](); };
+  const next = () => { st++; window.scrollTo(0, 0); if (st >= steps.length) return finish(); ({ intro, match, quiz, spell, order, listen, dictate, pron, theory, gquiz, gbuild, read, rquiz, ask, ext, trad, forms, mine, cintro, check, meet, gform, gap, jtab, jquiz, jwrite })[steps[st]](); };
   // dialogo o storia dentro il percorso: alla fine conta come una lezione
   const ext = () => (L.kind === 'd' ? playDialog : playStory)(L[L.kind].id, (ok, n) => { S.ok = ok; S.n = n; next(); });
   // --- lettura: testo, domande, poi rispondi tu ---
@@ -787,7 +790,7 @@ function startLesson(lv, i) {
   };
   // --- traduci scrivendo tutta la frase; al primo errore arrivano le iniziali, al secondo la risposta ---
   const trad = () => {
-    const xs = shuffle(sents.filter(x => L.kind === 'm' ? x.en.split(' ').length <= 9 : shortPrompt(x.en))).slice(0, 3); let k = 0;
+    const xs = shuffle(sents.filter(x => L.kind === 'm' ? x.en.split(' ').length <= 9 : shortPrompt(x.en))).slice(0, L.uso ? 4 : 3); let k = 0;
     const draw = () => {
       if (k >= xs.length) return next();
       const x = xs[k]; let tries = 0, done = false; SAY.length = 0; document.onkeydown = null;
@@ -856,7 +859,7 @@ function startLesson(lv, i) {
       if (k >= L.ctx.length) return next();
       const c = L.ctx[k], x = c.w, txt = ctxPlain(c), opts = shuffle([mean(x), ...distract(x, 'm')]); let done = false; SAY.length = 0; document.onkeydown = null;
       html(`<div class="play">${playHead(title(), k + 1, L.ctx.length, 'path')}
-        <div class="card qcard"><div class="qsub">🔎 ${t('Parola nuova: cosa significa qui?')}</div><div class="qprompt sentence" dir="ltr">${ctxHtml(c)} ${sayBtn(txt)}</div>
+        <div class="card qcard"><div class="qsub">🔎 ${t('Cosa significa qui la parola evidenziata?')}</div><div class="qprompt sentence" dir="ltr">${ctxHtml(c)} ${sayBtn(txt)}</div>
         ${k ? '' : `<p class="muted">${t('Prova a capirla dalla frase: qui non perdi stelle.')}</p>`}<div id="fb"></div></div>${optsHtml(opts, false)}</div>`);
       speak(txt);
       const pick = j => {
@@ -871,8 +874,26 @@ function startLesson(lv, i) {
     draw();
   };
   const cRun = qs => qRun({ qs, S, head: (k, n) => playHead(title(), k, n, 'path'), onDone: next });
-  const gform = () => cRun(ctxOnce(L.ctx.filter(c => ctxOpts(c).length)).slice(0, 5).map(c => ctxGram(c, L.rule)));
+  const gform = () => cRun(ctxOnce(L.ctx.filter(c => ctxOpts(c).length)).slice(0, 8).map(c => ctxGram(c, L.rule)));
   const gap = () => cRun(ctxOnce(L.ctx).slice(0, L.kind === 'm' ? 10 : 5).map(c => ctxFill(c, L.ctx)));
+  // --- palestra dei verbi: il tempo appena spiegato, con tutti i verbi conosciuti ---
+  const jverbs = () => { const vs = Object.values(VERBS).filter(v => v.lv <= lv && !(v.inf === 'بودن' && ['pres', 'impf', 'prog', 'progp', 'cong'].includes(L.tense)) && !(v.inf === 'داشتن' && L.tense !== 'past' && L.tense !== 'ppf' && L.tense !== 'perf')), here = shuffle(vs.filter(v => v.lv === lv)); return [...here, ...shuffle(vs.filter(v => v.lv < lv))]; };
+  const jask = (v, p) => `<div>${esc(v.it)} <span class="muted">·</span> <b>${PERSONE[p]}</b></div><div style="font-size:1rem">${E(v.inf)}</div>`;
+  const jtab = () => {
+    SAY.length = 0; const vs = jverbs().slice(0, 2), hasNeg = !/^prog/.test(L.tense);
+    html(`<div class="play"><div class="playhead"><button class="btn ghost" onclick="go('path')">${BACK()} ${t('Esci')}</button><b>${title()}</b><span></span></div>
+      ${vs.map(v => `<div class="card gcard"><h2>${esc(v.it)} · ${TEMPI[L.tense]}</h2><div class="muted" style="margin-bottom:6px">${E(v.inf)}</div><table class="gtable vtable"><thead><tr><th></th><th>Sì</th>${hasNeg ? '<th>No</th>' : ''}</tr></thead><tbody>
+        ${PERSONE.map((n, p) => `<tr><th>${n}</th><td>${E(conj(v, L.tense, p)[0])} ${sayBtn(conj(v, L.tense, p)[0])}</td>${hasNeg ? `<td>${E(conj(v, L.tense, p, 1)[0])}</td>` : ''}</tr>`).join('')}</tbody></table></div>`).join('')}
+      <div style="text-align:center;margin-bottom:20px"><button class="btn primary lg" id="go">${t('Inizia gli esercizi')} ▶️</button></div></div>`);
+    $('#go').onclick = next;
+  };
+  const jq = (v, k, typed) => {
+    const p = Math.floor(Math.random() * 6), neg = k % 4 === 3 && !/^prog/.test(L.tense), right = conj(v, L.tense, p, neg)[0];
+    const w = [...new Set([...shuffle([0, 1, 2, 3, 4, 5].filter(x => x !== p)).map(x => conj(v, L.tense, x, neg)[0]).slice(0, 2), conj(v, ALTRO[L.tense], p, neg)[0], ...[0, 1, 2, 3, 4, 5].map(x => conj(v, L.tense, x, neg)[0])])].filter(x => x !== right).slice(0, 3);
+    return { sub: (typed ? '✍️ Scrivi il verbo' : '🏋️ Scegli il verbo') + ' · ' + TEMPI[L.tense] + (neg ? ' · <b>negativo</b>' : ''), prompt: jask(v, p), g: L.rule, right, full: E(right), sayFull: right, ...(typed ? { ans: [right] } : { opts: [right, ...w] }) };
+  };
+  const jquiz = () => { const vs = jverbs(); cRun(Array.from({ length: 10 }, (_, k) => jq(vs[k % vs.length], k))); };
+  const jwrite = () => { const vs = jverbs(); cRun(Array.from({ length: 4 }, (_, k) => jq(vs[(k + 3) % vs.length], k, true))); };
   // --- mini-verifica e riepilogo ---
   const cintro = () => {
     html(`<div class="play"><div class="playhead"><button class="btn ghost" onclick="go('path')">${BACK()} ${t('Esci')}</button><b>${title()}</b><span></span></div>
@@ -925,7 +946,7 @@ function startLesson(lv, i) {
     draw();
   };
   const order = () => {
-    const ps = shuffle(sents.filter(p => p.en.split(' ').length >= 3 && (!L.ctx || p.en.split(' ').length <= 10))).slice(0, L.ctx ? 3 : 4); let k = 0;
+    const ps = shuffle(sents.filter(p => p.en.split(' ').length >= 3 && (!L.ctx || p.en.split(' ').length <= 10))).slice(0, L.uso ? 6 : L.ctx ? 3 : 4); let k = 0;
     const draw = () => {
       if (k >= ps.length) return next();
       const p = ps[k]; const tokens = p.en.split(' '); const ord = shuffle(tokens.map((x, j) => j)); const placed = []; let checked = false;
@@ -977,7 +998,7 @@ function startLesson(lv, i) {
   };
   // --- dettato: senti e scrivi ---
   const dictate = () => {
-    const xs = shuffle(items).slice(0, L.kind === 'p' ? 3 : 4); let k = 0;
+    const xs = shuffle(L.kind === 'm' ? sents : items).slice(0, 'pm'.includes(L.kind) ? 3 : 4); let k = 0;
     const draw = () => {
       if (k >= xs.length) return next();
       const x = xs[k]; let checked = false; document.onkeydown = null;
@@ -1195,7 +1216,7 @@ const TEST_GO_ON = 5;  // sotto questo punteggio il test si ferma
 function placementIntro(back = 'levelchoice') {
   html(`<div class="play"><div class="card">
     <h1>📝 ${t("Test d'ingresso")}</h1>
-    <p>${t('Il test parte dall\'alfabeto e sale fino all\'A2. Per ogni livello ci sono 8 domande:')}</p>
+    <p>${t('Il test parte dall\'alfabeto e sale fino al B1+. Per ogni livello ci sono 8 domande:')}</p>
     <div class="stack" style="margin:14px 0">${['grammar', 'vocab', 'reading', 'listen', 'write'].map(k => `<div class="prow"><span style="font-size:1.4rem">${SKILLS[k].icon}</span><b>${t(SKILLS[k].name)}</b></div>`).join('')}</div>
     <p class="muted">${t('Un livello è superato con almeno 6 risposte giuste su 8. Il test si ferma da solo quando diventa troppo difficile.')}</p>
     <p class="muted">${t('Se non sai una risposta premi "Non lo so" invece di tirare a indovinare: così il risultato è più preciso. Tieni l\'audio acceso per l\'ascolto. Durata: 5-10 minuti.')}</p>
@@ -1788,7 +1809,9 @@ const speakScore = (heard, target) => {
 const keysOkSpoken = (text, keys) => { const s = ' ' + phonSent(text) + ' '; return keys.every(g => g.some(k => { const p = phonSent(k); return p && s.includes(' ' + p); })); };
 const simScore = (a, b) => { const x = expandEn(numWords(norm(ty(a, b)))), y = expandEn(numWords(norm(b))); return 1 - lev(x, y) / Math.max(x.length, y.length, 1); };
 
-const optsHtml = (opts, ltr) => `<div class="opts">${opts.map((o, j) => `<button class="opt" data-j="${j}"><kbd>${j + 1}</kbd> <span>${TX(o)}</span></button>`).join('')}</div>`;
+const optsHtml = (opts, ltr) => { // se solo alcune risposte hanno la pronuncia si nasconde a tutte: altrimenti si capirebbe quella giusta
+  const tr = opts.every(o => !isFa(o) || trOf(o));
+  return `<div class="opts">${opts.map((o, j) => `<button class="opt" data-j="${j}"><kbd>${j + 1}</kbd> <span>${tr || !isFa(o) ? TX(o) : MIX(o)}</span></button>`).join('')}</div>`; };
 function endGame({ ok, n, icon, again, wrong, xpPer }) {
   const perfect = ok === n; if (perfect) { P.stats.perfect++; addXP(20); confetti(); sfx('win'); }
   checkBadges();
@@ -3350,7 +3373,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '1.0.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
+const APP_VERSION = '2.0.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/Persian-together/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;
