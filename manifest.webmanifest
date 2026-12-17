@@ -1,0 +1,64 @@
+{
+  "name": "Persian Together",
+  "short_name": "Persian Together",
+  "description": "Impariamo il persiano insieme",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f3",
+  "theme_color": "#f3f6f3",
+  "icons": [
+    {
+      "src": "icon-logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "./share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [
+        {
+          "name": "file",
+          "accept": [
+            "application/json",
+            ".json",
+            "text/plain",
+            "application/octet-stream",
+            "*/*"
+          ]
+        }
+      ]
+    }
+  },
+  "id": "/persian-together/",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://michelexh1.github.io/persian-together/manifest.webmanifest"
+    }
+  ]
+}
