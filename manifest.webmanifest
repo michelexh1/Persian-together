@@ -54,11 +54,11 @@
       ]
     }
   },
-  "id": "/persian-together/",
+  "id": "/Persian-together/",
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://michelexh1.github.io/persian-together/manifest.webmanifest"
+      "url": "https://michelexh1.github.io/Persian-together/manifest.webmanifest"
     }
   ]
 }

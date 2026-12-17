@@ -3352,7 +3352,7 @@ VIEWS.settings = () => {
 };
 const APP_VERSION = '1.0.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
-const APP_URL = 'https://michelexh1.github.io/persian-together/';
+const APP_URL = 'https://michelexh1.github.io/Persian-together/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;
 function shareApp() {
   const text = t('Impariamo il persiano insieme con Persian Together! Aprilo dal telefono e installalo:') + ' ' + appLink();
