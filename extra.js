@@ -24,6 +24,11 @@ opinioni|3|💡|Opinioni
 telefono|4|☎️|Al telefono
 sentimenti|4|💛|Sentimenti
 servizi|4|🧰|Servizi e riparazioni
+affari|5|💹|Affari
+cinema|5|🎬|Cinema e libri
+dibattito|6|🎙️|Dibattito
+alto|7|🧠|Discorsi alti
+fluente|7|🕊️|Come un iraniano
 `;
 // frasi in più, non presenti nelle lezioni:  categoria|frase|italiano
 const FRASI_PIU = `
@@ -59,6 +64,11 @@ sentimenti|به تو افتخار می‌کنم.~be to eftekhâr mikonam|Sono or
 sentimenti|جایت خالی بود.~jâyat khâli bud|Mancavi solo tu.
 servizi|این خراب شده است.~in kharâb shode ast|Questo si è rotto.
 servizi|چقدر طول می‌کشد؟~cheghadr tul mikeshad?|Quanto tempo ci vuole?
+affari|قرارداد را امضا کردیم.~gharârdâd râ emzâ kardim|Abbiamo firmato il contratto.
+cinema|بازیگرانش عالی بودند.~bâzigarânash âli budand|I suoi attori erano bravissimi.
+dibattito|با احترام، مخالفم.~bâ ehterâm, mokhâlefam|Con rispetto, non sono d'accordo.
+alto|تا جایی که یادم می‌آید…~tâ jâyi ke yâdam miyâyad|Per quanto ricordo…
+fluente|چشمت روشن!~cheshmet rowshan|Che gioia per te! (quando torna qualcuno)
 `;
 
 // verbi: livello|infinito|radice del presente|io, al presente|italiano
@@ -111,6 +121,12 @@ const VERBI = `
 4|مردن~mordan|میر~mir|می‌میرم~mimiram|morire
 4|باختن~bâkhtan|باز~bâz|می‌بازم~mibâzam|perdere (una partita)
 4|گشتن~gashtan|گرد~gard|می‌گردم~migardam|girare, cercare
+5|پذیرفتن~paziroftan|پذیر~pazir|می‌پذیرم~mipaziram|accettare
+5|یافتن~yâftan|یاب~yâb|می‌یابم~miyâbam|trovare (formale)
+5|کاشتن~kâshtan|کار~kâr|می‌کارم~mikâram|piantare
+6|آموختن~âmukhtan|آموز~âmuz|می‌آموزم~miyâmuzam|imparare, insegnare (formale)
+6|پرداختن~pardâkhtan|پرداز~pardâz|می‌پردازم~mipardâzam|pagare, dedicarsi a
+7|سرودن~sorudan|سرا~sorâ|می‌سرایم~misorâyam|comporre poesie
 `;
 
 // errori tipici di chi parla italiano:  giusta|sbagliata|perché
@@ -143,6 +159,12 @@ const ERRORI = `
 یکی از دوستانم آمد.~yeki az dustânam âmad|یکی از دوستم آمد.~yeki az dustam âmad|«Uno dei»: yeki az + plurale.
 هیچ‌کس نیامد.~hichkas nayâmad|هیچ‌کس آمد.~hichkas âmad|Con «nessuno» il verbo è sempre negativo.
 در باز شد.~dar bâz shod|در را باز شد.~dar râ bâz shod|Con shodan la porta è il soggetto: niente râ.
+نزدیک بود بیفتم.~nazdik bud biyoftam|نزدیک بود نیفتم.~nazdik bud nayoftam|«Per poco non cadevo»: in persiano il congiuntivo è affermativo.
+فردا خواهم رفت.~fardâ khâham raft|فردا خواهم بروم.~fardâ khâham beravam|Futuro formale: khâham + radice del passato.
+شما چه فرمودید؟~shomâ che farmudid?|من چه فرمودم؟~man che farmudam?|Farmudan si usa solo per gli altri: per te, arz kardam.
+دلت می‌خواهد برویم؟~delat mikhâhad beravim?|دلت می‌خواهی برویم؟~delat mikhâhi beravim?|Il verbo resta alla terza persona: chi vuole è nel possessivo.
+بعید است بیاید.~ba'id ast biyâyad|بعید است می‌آید.~ba'id ast miyâyad|Dopo «è improbabile» serve il congiuntivo.
+هرگز او را ندیده‌ام.~hargez u râ nadide-am|هرگز او را دیده‌ام.~hargez u râ dide-am|Con hargez il verbo è negativo.
 `;
 
 // coppie di suoni:  parola|parola|suono
@@ -254,6 +276,36 @@ const DIALOGHI = `
 باید آن را بررسی کنیم.~bâyad ân râ barrasi konim|Chiedi quanto tempo ci vuole.|چقدر طول می‌کشد؟~cheghadr tul mikeshad?|چقدر/cheghadr/cheqadr/کی/key
 تا پس‌فردا.~tâ pasfardâ|Di' che devi andare in viaggio domani.|باید فردا به سفر بروم!~bâyad fardâ be safar beravam|فردا/farda;سفر/safar
 سعی می‌کنم زودتر آماده شود.~sa'y mikonam zudtar âmâde shavad|Ringrazia e di' che aspetti la telefonata.|ممنون، منتظر تماس شما هستم.~mamnun, montazer-e tamâs-e shomâ hastam|ممنون/مرسی/mamnun/mersi;منتظر/montazer
+#affare|5|💹|Trattare un affare
+پیشنهاد شما چیست؟~pishnehâd-e shomâ chist?|Di' che vuoi comprare cento tappeti.|می‌خواهیم صد فرش بخریم.~mikhâhim sad farsh bekharim|صد/sad;فرش/farsh
+قیمت هر کدام ده میلیون است.~gheymat-e har kodâm dah milyun ast|Di' che accetti a patto che facciano uno sconto.|قبول می‌کنم، به شرط اینکه تخفیف بدهید.~ghabul mikonam, be shart-e inke takhfif bedahid|شرط/اگر/shart/agar;تخفیف/takhfif
+پنج درصد تخفیف می‌دهیم.~panj darsad takhfif midahim|Di' che devi consultarti con i colleghi.|باید با همکارانم مشورت کنم.~bâyad bâ hamkârânam mashverat konam|همکارانم/همکار/hamkaranam/hamkar
+کِی خبر می‌دهید؟~key khabar midahid?|Di' che la risposta sarà annunciata domani.|جواب فردا اعلام خواهد شد.~javâb fardâ e'lâm khâhad shod|فردا/farda
+#film|5|🎬|Dopo il film
+به نظرت فیلم چطور بود؟~be nazarat film chetor bud?|Di' che ti ha colpito molto.|خیلی تحت تأثیر قرار گرفتم.~kheyli taht-e ta'sir gharâr gereftam|تأثیر/تاثیر/tasir/ta'sir
+من از آخرش خوشم نیامد.~man az âkharash khosham nayâmad|Di' che l'ultima scena era la migliore.|به نظر من آخرین صحنه بهترین بود.~be nazar-e man âkharin sahne behtarin bud|صحنه/آخرین/sahne/akharin
+کارگردانش را می‌شناسی؟~kârgardânash râ mishenâsi?|Di' che ha vinto un premio l'anno scorso.|بله، سال پیش جایزه برد.~bale, sâl-e pish jâyeze bord|جایزه/jayeze
+پس باید فیلم‌های دیگرش را ببینم.~pas bâyad filmhâ-ye digarash râ bebinam|Consigliaglielo caldamente.|پیشنهاد می‌کنم حتماً ببینی.~pishnehâd mikonam hatman bebini|حتماً/حتما/پیشنهاد/hatman/pishnehad
+#notizia|6|📲|Vera o falsa?
+شنیده‌ای؟ مدرسه‌ها یک ماه بسته می‌شوند!~shenide-i? madresehâ yek mâh baste mishavand|Di' che è solo una diceria.|این فقط یک شایعه است.~in faghat yek shâye'e ast|شایعه/shayee/shaye'e
+ولی همه می‌گویند!~vali hame miguyand|Chiedi qual è la fonte della notizia.|منبع خبر چیست؟~manba'-e khabar chist?|منبع/manba
+نمی‌دانم، در اینترنت خواندم.~nemidânam, dar internet khândam|Di' che i media non l'hanno confermata.|رسانه‌ها آن را تأیید نکرده‌اند.~resânehâ ân râ ta'yid nakarde-and|رسانه‌ها/رسانه/resaneha/resane
+شاید حق با تو باشد.~shâyad hagh bâ to bâshad|Di' che è meglio aspettare fino a domani.|بهتر است تا فردا صبر کنیم.~behtar ast tâ fardâ sabr konim|فردا/farda;صبر/sabr
+#giu|6|🫀|Un amico giù di morale
+چی شده؟ دلگیر به نظر می‌رسی.~chi shode? delgir be nazar miresi|Di' che hai nostalgia di casa.|دلم برای خانه تنگ شده است.~delam barâye khâne tang shode ast|دلم/delam;تنگ/tang
+می‌خواهی حرف بزنیم؟~mikhâhi harf bezanim?|Di' di sì, e che ti sei stufato di stare solo.|بله، حوصله‌ام از تنهایی سر رفته است.~bale, howsele-am az tanhâyi sar rafte ast|حوصله‌ام/حوصله/تنهایی/hosele/howsele/tanhayi
+بیا برویم بیرون دیگه!~biyâ beravim birun dige|Di' che però hai sonno.|آخه خوابم می‌آید.~âkhe khâbam miyâyad|خوابم/khabam
+مگه ساعت چند است؟ بلند شو!~mage sâ'at chand ast? boland show|Accetta e ringrazia l'amico.|باشه، برویم. ممنون که هستی!~bâshe, beravim. mamnun ke hasti|باشه/برویم/ممنون/bashe/beravim/mamnun
+#professore|7|👑|Dal professore
+بفرمایید، چه امری دارید؟~befarmâyid, che amri dârid?|Chiedi con rispetto se ti permette di dire una cosa.|جناب استاد، اجازه می‌دهید عرض کنم؟~jenâb-e ostâd, ejâze midahid arz konam?|اجازه/ejaze;عرض/arz
+خواهش می‌کنم، بفرمایید.~khâhesh mikonam, befarmâyid|Di' che la tua ricerca è sulla poesia di Hafez.|تحقیق من درباره شعر حافظ است.~tahghigh-e man darbâre-ye she'r-e hâfez ast|تحقیق/tahghigh/tahqiq;حافظ/hafez
+چه موضوع خوبی! چه کمکی از من برمی‌آید؟~che mowzu'-e khubi! che komaki az man barmiyâyad?|Chiedi di poter venire da lui la settimana prossima.|اگر ممکن است، هفته آینده خدمت برسم.~agar momken ast, hafte-ye âyande khedmat beresam|خدمت/khedmat;هفته/hafte
+سه‌شنبه تشریف بیاورید.~seshanbe tashrif biyâvarid|Ringrazia in modo formale.|خیلی لطف فرمودید، ممنونم.~kheyli lotf farmudid, mamnunam|لطف/ممنونم/ممنون/lotf/mamnunam/mamnun
+#hafez|7|🌹|Il responso di Hafez
+نیت کن و دیوان را باز کن.~niyat kon va divân râ bâz kon|Di' che hai espresso un desiderio.|آرزو کردم.~ârezu kardam|آرزو/نیت/arezu/niyat
+چه غزل زیبایی آمد!~che ghazal-e zibâyi âmad|Chiedi che cosa significa questo distico.|معنای این بیت چیست؟~ma'nâ-ye in beyt chist?|معنای/معنی/یعنی/mana/ma'na/mani/yani;بیت/beyt
+می‌گوید که جدایی تمام خواهد شد.~miguyad ke jodâyi tamâm khâhad shod|Chiedi se l'usignolo è una metafora.|بلبل اینجا استعاره است؟~bolbol injâ este'âre ast?|بلبل/bolbol;استعاره/esteare/este'are
+بله، بلبل همان عاشق است.~bale, bolbol hamân âshegh ast|Di' che ti sei inebriato della bellezza di questa poesia.|از زیبایی این شعر مست شدم.~az zibâyi-ye in she'r mast shodam|مست/زیبایی/mast/zibayi;شعر/sher/she'r
 `;
 
 // storie: scegli la risposta.  #id|livello|icona|titolo, poi  battuta|italiano|giusta|sbagliata|sbagliata
@@ -308,6 +360,21 @@ const STORIE = `
 بیا انار بخور! پدربزرگ دارد قصه می‌گوید.~biyâ anâr bokhor! pedarbozorg dârad ghesse miguyad|Vieni, mangia il melograno! Il nonno sta raccontando una fiaba.|کاش همه‌اش را می‌فهمیدم!~kâsh hame-ash râ mifahmidam|انار قصه می‌گوید.~anâr ghesse miguyad|قصه را با نمک می‌خورم.~ghesse râ bâ namak mikhoram
 نگران نباش، برایت تکرار می‌کنم.~negarân nabâsh, barâyat tekrâr mikonam|Non preoccuparti, te la ripeto.|تو خیلی مهربانی!~to kheyli mehrabâni|من تکرار هستم.~man tekrâr hastam|نگران تمام شد بود.~negarân tamâm shod bud
 حالا فال حافظ می‌گیریم. یک آرزو بکن!~hâlâ fâl-e hâfez migirim. yek ârezu bokon|Ora prendiamo il responso di Hafez. Esprimi un desiderio!|آرزو می‌کنم سال آینده هم اینجا باشم.~ârezu mikonam sâl-e âyande ham injâ bâsham|آرزو را دیروز می‌خرم.~ârezu râ diruz mikharam|حافظ در یخچال است.~hâfez dar yakhchâl ast
+#tribunale|5|⚖️|Il testimone
+شما آن شب چه دیدید؟~shomâ ân shab che didid?|Che cosa ha visto quella notte?|مردی را دیدم که از پنجره فرار می‌کرد.~mardi râ didam ke az panjare farâr mikard|شب مرا ندیده خواهد شد.~shab marâ nadide khâhad shod|پنجره محکوم شد.~panjare mahkum shod
+مطمئن هستید که متهم بود؟~motma'en hastid ke mottaham bud?|È sicuro che fosse l'imputato?|نه، هوا تاریک بود و صورتش را ندیدم.~na, havâ târik bud va suratash râ nadidam|بله، چون هوا خوشمزه بود.~bale, chon havâ khoshmaze bud|متهم خود من خواهم رفت.~mottaham khod-e man khâham raft
+پس جرم اثبات نشده است.~pas jorm esbât nashode ast|Allora il reato non è provato.|درست است. شاید بی‌گناه باشد.~dorost ast. shâyad bigonâh bâshad|جرم را خریده‌ام.~jorm râ kharide-am|اثبات در یخچال است.~esbât dar yakhchâl ast
+از شهادت شما ممنونیم.~az shahâdat-e shomâ mamnunim|La ringraziamo per la testimonianza.|وظیفه‌ام بود.~vazife-am bud|قابل خوردن نیست.~ghâbel-e khordan nist|من دادگاه هستم.~man dâdgâh hastam
+#rudarbayesti|6|🫖|L'imbarazzo della cortesia
+یک بشقاب دیگر بکشم؟~yek boshghâb-e digar bekesham?|Le servo un altro piatto?|دست شما درد نکند، واقعاً سیر شدم.~dast-e shomâ dard nakonad, vâghe'an sir shodam|بشقاب سیر است.~boshghâb sir ast|نه، خوشم از شما نیامد.~na, khosham az shomâ nayâmad
+مگه غذا را دوست نداشتید؟~mage ghazâ râ dust nadâshtid?|Ma non Le è piaciuto?|برعکس، بی‌نظیر بود!~bar'aks, binazir bud|بله، دوست نداشتم.~bale, dust nadâshtam|آخه غذا مرا نمی‌شناسد.~âkhe ghazâ marâ nemishenâsad
+پس کمی با خودتان ببرید!~pas kami bâ khodetân bebarid|Allora ne porti un po' via!|زحمت نکشید… باشه، با کمال میل!~zahmat nakeshid… bâshe, bâ kamâl-e meyl|خودم را نمی‌برم.~khodam râ nemibaram|کمی دیوار می‌برم.~kami divâr mibaram
+رودربایستی نکنید!~rudarbâyesti nakonid|Non faccia complimenti!|شما خیلی لطف دارید.~shomâ kheyli lotf dârid|رودربایستی گران است.~rudarbâyesti gerân ast|نکنم نکردید.~nakonam nakardid
+#libreria|7|📚|Dal vecchio libraio
+چه فرمایشی دارید؟~che farmâyeshi dârid?|In che cosa posso servirLa?|دنبال یک نسخه قدیمی از دیوان حافظ می‌گردم.~donbâl-e yek noskhe-ye ghadimi az divân-e hâfez migardam|من فرمایش هستم.~man farmâyesh hastam|حافظ را دیروز پختم.~hâfez râ diruz pokhtam
+این یکی میراث پدرم است.~in yeki mirâs-e pedaram ast|Questo è un'eredità di mio padre.|چه خوشنویسی زیبایی! قیمتش چقدر است؟~che khoshnevisi-ye zibâyi! gheymatash cheghadr ast?|پدرتان را می‌خرم.~pedaretân râ mikharam|میراث را پاک کنید.~mirâs râ pâk konid
+قابل شما را ندارد.~ghâbel-e shomâ râ nadârad|Non è degno di Lei.|لطف دارید، خواهش می‌کنم بفرمایید.~lotf dârid, khâhesh mikonam befarmâyid|چه خوب، پس مجانی می‌برم!~che khub, pas majjâni mibaram|راست می‌گویید، زشت است.~râst miguyid, zesht ast
+این کتاب باید دست اهلش باشد.~in ketâb bâyad dast-e ahlash bâshad|Questo libro deve stare in mano a chi lo sa apprezzare.|قول می‌دهم از آن خوب نگهداری کنم.~ghowl midaham az ân khub negahdâri konam|دست من اهل تهران است.~dast-e man ahl-e tehrân ast|کتاب اهل خوردن است.~ketâb ahl-e khordan ast
 `;
 
 // frasi dolci del giorno
@@ -401,4 +468,46 @@ const TEST = `
 4|listen|دیگر اینجا زندگی نمی‌کنم.~digar injâ zendegi nemikonam|Cosa dice?|non vive più qui;vive ancora qui;verrà a vivere qui||
 4|write||Scrivi «sogno» (royâ)|=رویا/roya/royâ|roy…|
 4|write||Scrivi «ero andato» (rafte …)|=رفته بودم/rafte budam|rafte b…|
+5|grammar||این قانون سال آینده تصویب ___. (sarà approvata)|خواهد شد;خواهم شد;شده بود;شود||
+5|grammar||می‌آیم، مگر اینکه باران ___.|بیاید;می‌آید;آمدن;آمده است||
+5|grammar||نزدیک بود ___! (per poco non cadevo)|بیفتم;نیفتم;می‌افتم;افتادم||
+5|grammar||___ او به کانادا رفته است. (a quanto pare)|گویا;هرگز;مگر;کاش||
+5|grammar||متهم به زندان محکوم ___. (passivo, passato semplice)|=شد/shod|sh_d|
+5|vocab||عدالت vuol dire…|giustizia;reato;economia;scoperta||
+5|vocab||Quale vuol dire «inflazione»?|تورم;وام;سود;بودجه||
+5|vocab||Il contrario di سود (profitto) è…|ضرر;سرمایه;مالیات;رقابت||
+5|reading|کم‌خوابی بر حافظه تأثیر می‌گذارد و باعث اضطراب می‌شود.~kamkhâbi bar hâfeze ta'sir migozârad va bâ'es-e ezterâb mishavad|Che effetti ha dormire poco?|rovina la memoria e dà ansia;fa ingrassare;migliora la concentrazione||
+5|reading|پیشنهاد کردند که قرارداد را امضا نکنیم.~pishnehâd kardand ke gharârdâd râ emzâ nakonim|Che consiglio hanno dato?|di non firmare;di firmare subito;di cambiare lavoro||
+5|listen|هرگز چنین فیلمی ندیده‌ام.~hargez chenin filmi nadide-am|Cosa dice?|non ha mai visto un film così;ha già visto il film;non vuole vedere il film||
+5|listen|نتیجه فردا اعلام خواهد شد.~natije fardâ e'lâm khâhad shod|Quando si saprà il risultato?|domani;oggi;non si sa||
+5|write||Scrivi «andrò» (futuro formale)|=خواهم رفت/khaham raft|khâham r…|
+5|write||Scrivi «cultura»|=فرهنگ/farhang|far…|
+6|grammar||این‌طور نیست که من مخالف ___.|باشم;هستم;بودم;می‌باشم که||
+6|grammar||___ نگفتم نرو؟ (ma non ti avevo detto…?)|مگه;آخه;خب;انگار||
+6|grammar||از یک سو ارزان است، از ___ دیگر کیفیت ندارد.|سوی;جای;راه;نظر||
+6|grammar||تخت جمشید به ___ داریوش ساخته شد.|دست;پا;چشم;زبان||
+6|grammar||Scrivi «senza soldi» (bi-…)|=بی‌پول/بی پول/bipul/bi pul|bi…|
+6|vocab||گلستان vuol dire…|giardino di rose;vaso di fiori;fioraio;primavera||
+6|vocab||Quale vuol dire «diceria»?|شایعه;منبع;رسانه;دیدگاه||
+6|vocab||میراث vuol dire…|eredità;rovina;secolo;impero||
+6|reading|آخه رودربایستی داشتم، نتوانستم نه بگویم.~âkhe rudarbâyesti dâshtam, natavânestam na beguyam|Perché non ha detto di no?|per imbarazzo;per paura;perché era contento||
+6|reading|با وجود جنگ‌ها، ستون‌های کاخ هنوز ایستاده‌اند.~bâ vojud-e janghâ, sotunhâ-ye kâkh hanuz istâde-and|Cosa è successo alle colonne?|sono ancora in piedi;sono bruciate;le hanno vendute||
+6|listen|از این نقشه سر در نمی‌آورم.~az in naghshe sar dar nemiyâvaram|Cosa dice della mappa?|non la capisce;l'ha persa;la trova bella||
+6|listen|بعید است قانع بشود.~ba'id ast ghâne' beshavad|Cosa pensa?|che difficilmente si convincerà;che è già convinto;che si arrabbierà||
+6|write||Scrivi «artista»|=هنرمند/honarmand|honar…|
+6|write||Scrivi «mi sono dimenticato» (yâdam …)|=یادم رفت/yadam raft|yâdam r…|
+7|grammar||(al professore) شما چه ___؟|فرمودید;عرض کردم;عرض کردید;فرمودم||
+7|grammar||خواهشمند ___ پاسخ دهید.|است;هستم که;بود;شد||
+7|grammar||Il plurale di اثر è…|آثار;اثران;اثرین;آثارات||
+7|grammar||مبادا ___! (bada di non dimenticare)|فراموش کنی;فراموش نکنی;فراموش کردی;فراموش می‌کنی||
+7|grammar||In poesia «گر» sta per…|=اگر/agar|ag…|
+7|vocab||سرنوشت vuol dire…|destino;coscienza;concetto;significato||
+7|vocab||Quale vuol dire «saggio»?|خردمند;نادان;مست;رند||
+7|vocab||ضرب‌المثل vuol dire…|proverbio;metafora;rima;dialetto||
+7|reading|به پیوست رزومه اینجانب ارسال می‌گردد.~be peyvast rezume-ye injâneb ersâl migardad|Cosa si manda?|il curriculum in allegato;un contratto firmato;una poesia||
+7|reading|قطره قطره جمع گردد وانگهی دریا شود.~ghatre ghatre jam' gardad vângahi daryâ shavad|Cosa insegna il proverbio?|poco a poco si fa molto;il mare è pericoloso;l'acqua è preziosa||
+7|listen|هفته آینده خدمت شما می‌رسم.~hafte-ye âyande khedmat-e shomâ miresam|Cosa dice con cortesia?|verrà da Lei la settimana prossima;Lei deve venire da lui;il servizio arriva domani||
+7|listen|عجله کار شیطان است.~ajale kâr-e sheytân ast|Di cosa parla il proverbio?|della fretta;della pigrizia;dell'avidità||
+7|write||Scrivi «poesia» (she'r)|=شعر/sher/she'r|sh…|
+7|write||Scrivi «filosofia»|=فلسفه/falsafe|fal…|
 `;

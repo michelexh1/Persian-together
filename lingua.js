@@ -5,6 +5,9 @@ const LEVELS = [
   { code: 'A2',  name: 'Le basi',     color: '#d42f2f' },
   { code: 'B1',  name: 'Raccontare',  color: '#0e7f8f' },
   { code: 'B1+', name: 'Più sicuri',  color: '#7a5af0' },
+  { code: 'B2',  name: 'Discutere',   color: '#c2410c' },
+  { code: 'B2+', name: 'Sfumature',   color: '#b4236e' },
+  { code: 'C1',  name: 'Padronanza',  color: '#475569' },
 ];
 
 // ================= pronuncia =================

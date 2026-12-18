@@ -299,6 +299,9 @@ const BADGES = [
   { id: 'lvA2', icon: '🌿', name: 'Livello A2', desc: "Sblocca l'A2", cat: 'levels', test: () => P.level >= lvIdx('A2') },
   { id: 'lvB1', icon: '🌳', name: 'Livello B1', desc: "Sblocca il B1", cat: 'levels', test: () => P.level >= lvIdx('B1') },
   { id: 'lvB1p', icon: '🏔️', name: 'Livello B1+', desc: "Sblocca il B1+", cat: 'levels', test: () => P.level >= lvIdx('B1+') },
+  { id: 'lvB2', icon: '🦅', name: 'Livello B2', desc: "Sblocca il B2", cat: 'levels', test: () => P.level >= lvIdx('B2') },
+  { id: 'lvB2p', icon: '🕌', name: 'Livello B2+', desc: "Sblocca il B2+", cat: 'levels', test: () => P.level >= lvIdx('B2+') },
+  { id: 'lvC1', icon: '👑', name: 'Livello C1', desc: "Sblocca il C1", cat: 'levels', test: () => P.level >= lvIdx('C1') },
   cnt('xp1k', '✨', '1000 XP', 'Guadagna 1000 XP', 'levels', () => P.xp, 1000),
   cnt('xp5k', '🌟', '5000 XP', 'Guadagna 5000 XP', 'levels', () => P.xp, 5000),
   cnt('xp20k', '💫', '20000 XP', 'Guadagna 20000 XP', 'levels', () => P.xp, 20000),
@@ -1216,7 +1219,7 @@ const TEST_GO_ON = 5;  // sotto questo punteggio il test si ferma
 function placementIntro(back = 'levelchoice') {
   html(`<div class="play"><div class="card">
     <h1>📝 ${t("Test d'ingresso")}</h1>
-    <p>${t('Il test parte dall\'alfabeto e sale fino al B1+. Per ogni livello ci sono 8 domande:')}</p>
+    <p>${t('Il test parte dall\'alfabeto e sale fino al C1. Per ogni livello ci sono 8 domande:')}</p>
     <div class="stack" style="margin:14px 0">${['grammar', 'vocab', 'reading', 'listen', 'write'].map(k => `<div class="prow"><span style="font-size:1.4rem">${SKILLS[k].icon}</span><b>${t(SKILLS[k].name)}</b></div>`).join('')}</div>
     <p class="muted">${t('Un livello è superato con almeno 6 risposte giuste su 8. Il test si ferma da solo quando diventa troppo difficile.')}</p>
     <p class="muted">${t('Se non sai una risposta premi "Non lo so" invece di tirare a indovinare: così il risultato è più preciso. Tieni l\'audio acceso per l\'ascolto. Durata: 5-10 minuti.')}</p>
@@ -3373,7 +3376,7 @@ VIEWS.settings = () => {
   $('#svn').onclick = () => { const n = $('#nm').value.trim(); if (n) { P.name = n; save(); toast(t('Salvato')); stay(); } };
 
 };
-const APP_VERSION = '2.0.0', APP_DATE = '2026-12-17'; // aggiornati da build_telefono.py
+const APP_VERSION = '2.1.0', APP_DATE = '2026-12-18'; // aggiornati da build_telefono.py
 const versionLabel = () => `v${APP_VERSION} · ${new Date(APP_DATE + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' })}`;
 const APP_URL = 'https://michelexh1.github.io/Persian-together/';
 const appLink = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : APP_URL;
